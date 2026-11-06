@@ -1,0 +1,818 @@
+# Copyright (C) 2026 Rhys Jones
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Parcelflare – Order Sync for Click & Drop 0.1.1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/parcelflare\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-10-28T09:31:23+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: parcelflare\n"
+
+#. Plugin Name of the plugin
+#: parcelflare.php
+#: includes/admin/class-parcelflare-admin.php:66
+msgid "Parcelflare – Order Sync for Click & Drop"
+msgstr ""
+
+#. Description of the plugin
+#: parcelflare.php
+msgid "Orders sent to Click &amp; Drop automatically, and a flare goes up if one fails. Works with Royal Mail Click &amp; Drop; not affiliated with or endorsed by Royal Mail."
+msgstr ""
+
+#. Author of the plugin
+#: parcelflare.php
+msgid "Rhys Jones"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:66
+#: includes/admin/class-parcelflare-admin.php:132
+msgid "Parcelflare"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:103
+#: includes/admin/class-parcelflare-admin.php:116
+msgid "Settings"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:117
+msgid "Sync log"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:127
+msgid "You do not have permission to access this page."
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:132
+msgid "Orders sent to Click & Drop automatically, and a flare goes up if one fails."
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:193
+#: includes/admin/class-parcelflare-admin.php:223
+msgid "Connection"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:195
+msgid "No API key"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:195
+msgid "Key rejected"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:195
+msgid "Key saved"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:199
+msgid "Last order sent"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:200
+msgid "None yet"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:204
+msgid "Orders needing attention"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:225
+msgid "API key"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:229
+msgid "Paste your Click & Drop API key"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:230
+msgid "Remove saved key"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:231
+msgid "In Click & Drop go to Settings > Integrations > Add a new integration > Click & Drop API, then copy the \"Click & Drop API authorisation key\". Leave blank to keep the saved key."
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:235
+msgid "Automatic sync"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:236
+msgid "Send orders to Click & Drop automatically"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:243
+msgid "Send when order becomes"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:244
+msgid "Order reference prefix"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:244
+msgid "Optional, e.g. \"SHOP1-\" if several shops share one Click & Drop account."
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:247
+msgid "Weights & packages"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:248
+msgid "Default item weight (g)"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:248
+msgid "Used for products that have no weight set."
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:250
+msgid "When a product has no weight"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:255
+msgid "Use the default weight and log a warning"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:256
+msgid "Hold the order and alert me"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:260
+msgid "Packaging weight (g)"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:260
+msgid "Added to every order (box, padding)."
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:261
+msgid "Choose by weight (see thresholds below)"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:262
+msgid "Package format"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:263
+msgid "Large letter up to (g)"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:264
+msgid "Small parcel up to (g)"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:264
+msgid "Heavier orders are sent as medium parcels (up to 20kg). Weight-based choice cannot see dimensions — check oversized items."
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:266
+msgid "Service codes by shipping method"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:267
+msgid "Optional. One per line: shipping method ID, method:instance or title = Click & Drop service code. Leave empty to let Click & Drop rules choose."
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:271
+msgid "Sender & customer data"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:272
+msgid "Trading name"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:272
+msgid "Defaults to the site title."
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:273
+msgid "Sender phone"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:274
+msgid "Sender email"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:274
+msgid "Phone or email is required for USA shipments."
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:275
+msgid "Customer email"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:275
+msgid "Share the customer's email with Royal Mail for delivery notifications"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:276
+msgid "Customer note"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:276
+msgid "Copy the checkout note into special instructions"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:279
+msgid "International orders"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:281
+msgid "Orders needing customs"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:286
+msgid "Send with customs details"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:287
+msgid "Hold for manual review"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:288
+msgid "Do not send"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:290
+msgid "Anything outside GB and the Isle of Man, including the Channel Islands."
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:293
+msgid "Default country of origin"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:293
+msgid "ISO code. Override per product under Product data > Shipping."
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:294
+msgid "Customs category"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:295
+msgid "Delivery terms"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:295
+msgid "Click & Drop account default"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:296
+msgid "IOSS number"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:296
+msgid "Optional, sent for EU destinations only."
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:299
+msgid "Alerts & log"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:300
+msgid "Email alerts"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:300
+msgid "Email me when an order cannot be sent (at most one email every 15 minutes)"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:301
+msgid "Alert email"
+msgstr ""
+
+#. translators: %s: email.
+#: includes/admin/class-parcelflare-admin.php:301
+#, php-format
+msgid "Defaults to the site admin email (%s)."
+msgstr ""
+
+#. translators: %s: email.
+#: includes/admin/class-parcelflare-admin.php:302
+msgid "Keep log for (days)"
+msgstr ""
+
+#. translators: %s: email.
+#: includes/admin/class-parcelflare-admin.php:302
+msgid "Enter 0 to keep the log forever."
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:305
+msgid "Reliability"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:306
+msgid "Retry attempts"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:306
+msgid "How many times to try sending an order before giving up and alerting you. The wait between attempts grows from about 2 minutes to at most 6 hours."
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:307
+msgid "Health check"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:307
+msgid "Every 6 hours, check the API key still works and send any recent order that was missed"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:310
+msgid "Advanced"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:311
+msgid "API base URL"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:311
+msgid "Leave as the Royal Mail default unless testing against a mock server."
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:313
+msgid "Authorization header"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:318
+msgid "Key only (as in Royal Mail's help article)"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:319
+msgid "\"Bearer <key>\" (as in the OpenAPI spec)"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:321
+msgid "\"Test connection\" picks whichever works."
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:325
+msgid "Country code format"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:330
+msgid "Two letters, e.g. GB (default, confirmed with the live API)"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:331
+msgid "Three letters, e.g. GBR"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:333
+msgid "Only change this if Click & Drop rejects orders because of the country code."
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:350
+msgid "Test connection"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:406
+msgid "Search messages"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:413
+msgid "Export log (CSV)"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:419
+msgid "Retry all orders needing attention"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:433
+msgid "Run \"Test connection\" to list the service codes available on your Click & Drop account."
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:439
+msgid "Service codes on your account"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:447
+#: includes/admin/class-parcelflare-admin.php:485
+#: includes/admin/class-parcelflare-admin.php:501
+#: includes/admin/class-parcelflare-admin.php:523
+#: includes/class-parcelflare-alerts.php:175
+msgid "You do not have permission to do that."
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:462
+msgid "Connection test succeeded."
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:463
+msgid "Connected to Click & Drop. Your API key works."
+msgstr ""
+
+#. translators: %s: error message.
+#: includes/admin/class-parcelflare-admin.php:473
+#, php-format
+msgid "Connection failed: %s"
+msgstr ""
+
+#. translators: %d: order id.
+#: includes/admin/class-parcelflare-admin.php:490
+#, php-format
+msgid "Order #%d queued for sending to Click & Drop."
+msgstr ""
+
+#. translators: %d: order id.
+#: includes/admin/class-parcelflare-admin.php:490
+msgid "That order is already in Click & Drop (or no longer exists)."
+msgstr ""
+
+#. translators: %d: count.
+#: includes/admin/class-parcelflare-admin.php:513
+#, php-format
+msgid "%d order queued."
+msgid_plural "%d orders queued."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin/class-parcelflare-admin.php:613
+#: includes/admin/class-parcelflare-admin.php:660
+#: includes/admin/class-parcelflare-admin.php:664
+msgid "Click & Drop"
+msgstr ""
+
+#. translators: %d: identifier.
+#: includes/admin/class-parcelflare-admin.php:631
+#, php-format
+msgid "Click & Drop order: %d"
+msgstr ""
+
+#. translators: %s: date/time.
+#: includes/admin/class-parcelflare-admin.php:640
+#, php-format
+msgid "Next retry: %s"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:644
+msgid "Send to Click & Drop now"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:646
+msgid "View sync log"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:692
+#: includes/admin/class-parcelflare-admin.php:726
+msgid "Send to Click & Drop"
+msgstr ""
+
+#. translators: %d: count.
+#: includes/admin/class-parcelflare-admin.php:715
+#, php-format
+msgid "%d order queued for Click & Drop."
+msgid_plural "%d orders queued for Click & Drop."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin/class-parcelflare-admin.php:747
+msgid "HS tariff code"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:749
+msgid "Used on customs declarations for international Click & Drop orders (6–10 digits)."
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:755
+msgid "Country of origin"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:757
+msgid "ISO country code where the item was made. Leave blank for the plugin default."
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:763
+msgid "Customs description"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:765
+msgid "Short description for customs (max 50 characters). Defaults to the product name."
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:772
+msgid "Click & Drop package size"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:774
+msgid "Smallest package format this product fits in (e.g. a mug is never a large letter). Orders use the largest format of their items."
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:776
+msgid "Automatic (by weight)"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:777
+msgid "Letter"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:778
+msgid "Large letter"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:779
+msgid "Small parcel"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:780
+msgid "Medium parcel"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:781
+msgid "Large parcel"
+msgstr ""
+
+#: includes/admin/class-parcelflare-admin.php:782
+msgid "Parcel"
+msgstr ""
+
+#: includes/admin/class-parcelflare-log-table.php:39
+msgid "Time"
+msgstr ""
+
+#: includes/admin/class-parcelflare-log-table.php:40
+msgid "Level"
+msgstr ""
+
+#: includes/admin/class-parcelflare-log-table.php:41
+msgid "Order"
+msgstr ""
+
+#: includes/admin/class-parcelflare-log-table.php:42
+msgid "Message"
+msgstr ""
+
+#: includes/admin/class-parcelflare-log-table.php:43
+msgid "Action"
+msgstr ""
+
+#: includes/admin/class-parcelflare-log-table.php:97
+msgid "All"
+msgstr ""
+
+#: includes/admin/class-parcelflare-log-table.php:98
+msgid "Errors"
+msgstr ""
+
+#: includes/admin/class-parcelflare-log-table.php:99
+msgid "Warnings"
+msgstr ""
+
+#: includes/admin/class-parcelflare-log-table.php:100
+#: includes/class-parcelflare-sync-service.php:76
+msgid "Sent"
+msgstr ""
+
+#: includes/admin/class-parcelflare-log-table.php:101
+msgid "Info"
+msgstr ""
+
+#: includes/admin/class-parcelflare-log-table.php:118
+msgid "Nothing logged yet. Entries appear here as orders are sent to Click & Drop."
+msgstr ""
+
+#: includes/admin/class-parcelflare-log-table.php:150
+msgid "Retry now"
+msgstr ""
+
+#. translators: 1: order number, 2: error, 3: edit link.
+#: includes/class-parcelflare-alerts.php:117
+#, php-format
+msgid ""
+"Order #%1$s: %2$s\n"
+"%3$s"
+msgstr ""
+
+#. translators: 1: site name, 2: count.
+#: includes/class-parcelflare-alerts.php:121
+#, php-format
+msgid "[%1$s] %2$d order did not reach Click & Drop"
+msgid_plural "[%1$s] %2$d orders did not reach Click & Drop"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-parcelflare-alerts.php:122
+msgid "These orders could not be sent to Royal Mail Click & Drop and will not appear there until fixed:"
+msgstr ""
+
+#. translators: %s: URL of the sync log.
+#: includes/class-parcelflare-alerts.php:125
+#, php-format
+msgid "Sync log: %s"
+msgstr ""
+
+#: includes/class-parcelflare-alerts.php:197
+msgid "Parcelflare needs your Click & Drop API key before it can send orders."
+msgstr ""
+
+#: includes/class-parcelflare-alerts.php:199
+msgid "Add your key"
+msgstr ""
+
+#: includes/class-parcelflare-alerts.php:201
+msgid "Dismiss"
+msgstr ""
+
+#: includes/class-parcelflare-alerts.php:211
+msgid "Click & Drop rejected your API key."
+msgstr ""
+
+#: includes/class-parcelflare-alerts.php:212
+msgid "New orders are not being sent. Check the key in Click & Drop (Settings > Integrations)."
+msgstr ""
+
+#: includes/class-parcelflare-alerts.php:214
+msgid "Open settings"
+msgstr ""
+
+#. translators: %d: number of orders.
+#: includes/class-parcelflare-alerts.php:222
+#, php-format
+msgid "%d order could not be sent to Click & Drop."
+msgid_plural "%d orders could not be sent to Click & Drop."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-parcelflare-alerts.php:224
+msgid "Review and retry"
+msgstr ""
+
+#: includes/class-parcelflare-api-client.php:144
+msgid "No Click & Drop API key has been saved yet."
+msgstr ""
+
+#: includes/class-parcelflare-api-result.php:67
+msgid "Click & Drop rejected the API key (HTTP 401)."
+msgstr ""
+
+#. translators: %s: error message from the API.
+#: includes/class-parcelflare-api-result.php:72
+#, php-format
+msgid "This Click & Drop account cannot use this feature: %s"
+msgstr ""
+
+#. translators: %s: error message from the API.
+#: includes/class-parcelflare-api-result.php:72
+msgid "forbidden (HTTP 403)"
+msgstr ""
+
+#: includes/class-parcelflare-api-result.php:76
+msgid "Click & Drop rate limit reached (HTTP 429)."
+msgstr ""
+
+#. translators: %d: HTTP status code.
+#: includes/class-parcelflare-api-result.php:80
+#, php-format
+msgid "Click & Drop server error (HTTP %d)."
+msgstr ""
+
+#: includes/class-parcelflare-api-result.php:83
+msgid "Not found."
+msgstr ""
+
+#. translators: %d: HTTP status code.
+#: includes/class-parcelflare-api-result.php:89
+#, php-format
+msgid "Unexpected response from Click & Drop (HTTP %d)."
+msgstr ""
+
+#. translators: %s: error message from the API.
+#: includes/class-parcelflare-api-result.php:139
+#, php-format
+msgid "Click & Drop rejected the request: %s"
+msgstr ""
+
+#. translators: %s: error message from the API.
+#: includes/class-parcelflare-api-result.php:139
+msgid "bad request"
+msgstr ""
+
+#: includes/class-parcelflare-health.php:60
+msgid "Health check: Click & Drop rejected the API key. Orders cannot be sent until it is fixed."
+msgstr ""
+
+#: includes/class-parcelflare-health.php:61
+msgid "Health check: Click & Drop rejected the API key."
+msgstr ""
+
+#. translators: %d: number of orders.
+#: includes/class-parcelflare-health.php:93
+#, php-format
+msgid "Health check found %d order that had not been sent and queued it."
+msgid_plural "Health check found %d orders that had not been sent and queued them."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-parcelflare-order-mapper.php:49
+msgid "Order has no items that need shipping."
+msgstr ""
+
+#. translators: %s: country code.
+#: includes/class-parcelflare-order-mapper.php:63
+#, php-format
+msgid "International order to %s skipped (per settings)."
+msgstr ""
+
+#. translators: %s: country code.
+#: includes/class-parcelflare-order-mapper.php:67
+#, php-format
+msgid "International order to %s held for manual review (per settings). Use \"Send now\" to sync it."
+msgstr ""
+
+#. translators: %s: list of field names.
+#: includes/class-parcelflare-order-mapper.php:83
+#, php-format
+msgid "Delivery address is incomplete (missing: %s)."
+msgstr ""
+
+#. translators: %s: product names.
+#: includes/class-parcelflare-order-mapper.php:132
+#, php-format
+msgid "Products without a weight: %s. Add weights or switch the missing-weight setting to use the default weight."
+msgstr ""
+
+#. translators: 1: grams, 2: product names.
+#: includes/class-parcelflare-order-mapper.php:135
+#, php-format
+msgid "Default weight of %1$dg per item used for: %2$s"
+msgstr ""
+
+#. translators: %d: weight in grams.
+#: includes/class-parcelflare-order-mapper.php:142
+#, php-format
+msgid "Order weighs %dg, above the 30,000g per-package limit of the Click & Drop API. Split it into several packages in Click & Drop manually."
+msgstr ""
+
+#: includes/class-parcelflare-plugin.php:96
+msgid "Parcelflare needs WooCommerce to be installed and active."
+msgstr ""
+
+#: includes/class-parcelflare-sync-service.php:75
+msgid "Queued"
+msgstr ""
+
+#: includes/class-parcelflare-sync-service.php:77
+msgid "Retrying"
+msgstr ""
+
+#: includes/class-parcelflare-sync-service.php:78
+msgid "Failed"
+msgstr ""
+
+#: includes/class-parcelflare-sync-service.php:79
+msgid "Needs attention"
+msgstr ""
+
+#: includes/class-parcelflare-sync-service.php:80
+msgid "Not sent"
+msgstr ""
+
+#: includes/class-parcelflare-sync-service.php:260
+msgid "No Click & Drop API key saved. Add it under WooCommerce > Parcelflare, then retry."
+msgstr ""
+
+#: includes/class-parcelflare-sync-service.php:299
+msgid "Order was already in Click & Drop from an earlier attempt; linked it instead of creating a duplicate."
+msgstr ""
+
+#: includes/class-parcelflare-sync-service.php:322
+msgid "Click & Drop returned an empty response."
+msgstr ""
+
+#. translators: 1: attempt, 2: max attempts, 3: error, 4: minutes.
+#: includes/class-parcelflare-sync-service.php:345
+#, php-format
+msgid "Attempt %1$d of %2$d failed: %3$s Retrying in about %4$d min."
+msgstr ""
+
+#. translators: 1: attempts, 2: error.
+#: includes/class-parcelflare-sync-service.php:361
+#, php-format
+msgid "Gave up after %1$d attempts. Last error: %2$s"
+msgstr ""
+
+#. translators: %d: Click & Drop order identifier.
+#: includes/class-parcelflare-sync-service.php:392
+#, php-format
+msgid "Sent to Royal Mail Click & Drop (order %d)."
+msgstr ""
+
+#. translators: %d: Click & Drop order identifier.
+#: includes/class-parcelflare-sync-service.php:397
+#, php-format
+msgid "Sent to Click & Drop as order %d."
+msgstr ""
+
+#. translators: %s: error list.
+#: includes/class-parcelflare-sync-service.php:447
+#, php-format
+msgid "Click & Drop rejected the order: %s"
+msgstr ""
+
+#. translators: %s: error list.
+#: includes/class-parcelflare-sync-service.php:447
+msgid "no reason given"
+msgstr ""

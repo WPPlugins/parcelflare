@@ -1,0 +1,27 @@
+.parcelflare-cards{display:flex;gap:12px;margin:16px 0;flex-wrap:wrap}
+.parcelflare-card{background:#fff;border:1px solid #dcdcde;border-radius:4px;padding:12px 16px;min-width:180px}
+.parcelflare-card-label{display:block;color:#646970;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.parcelflare-card-value{display:block;font-size:20px;font-weight:600;margin-top:4px}
+.parcelflare-card-value.is-ok{color:#007017}.parcelflare-card-value.is-bad{color:#b32d2e}
+.parcelflare-inline{display:inline-block;margin-right:12px}
+.parcelflare-test{margin-top:-8px}
+.parcelflare-advanced{margin:12px 0}.parcelflare-advanced summary{cursor:pointer;font-weight:600}
+.parcelflare-badge{display:inline-block;padding:2px 8px;border-radius:10px;background:#f0f0f1;font-size:12px}
+.parcelflare-badge-synced{background:#b6f23a;color:#14112b}
+.parcelflare-badge-queued,.parcelflare-badge-retrying{background:#f8dda7;color:#573b00}
+.parcelflare-badge-failed,.parcelflare-badge-attention{background:#eba3a3;color:#761919}
+.parcelflare-error{color:#b32d2e}
+.parcelflare-level{display:inline-block;padding:1px 8px;border-radius:3px;font-size:12px;background:#f0f0f1}
+.parcelflare-level-error{background:#facfd2;color:#8a2424}.parcelflare-level-warning{background:#fcf0c3;color:#6e5100}
+.parcelflare-level-success{background:#d1f0d1;color:#1e5c1e}
+/* Parcelflare "Signal" palette: Ink #14112B, Electric Violet #6D28FF, Signal Lime #B6F23A, Paper #F7F5FF. Errors keep WordPress colours. Fonts are not loaded; they are used only if installed locally. */
+.parcelflare-title{font-family:"Space Grotesk",Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:700;color:#14112b}
+.parcelflare-title::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:#b6f23a;box-shadow:0 0 0 3px #6d28ff;margin-right:10px;vertical-align:middle}
+.parcelflare-tagline{margin:4px 0 12px;color:#14112b}
+.parcelflare-card{background:#f7f5ff;border-top:3px solid #6d28ff}
+.parcelflare-wrap .nav-tab-active{border-bottom-color:#f1f1f1;box-shadow:inset 0 3px 0 #6d28ff}
+.parcelflare-wrap .button-primary{background:#6d28ff;border-color:#6d28ff;color:#fff}
+.parcelflare-wrap .button-primary:hover,.parcelflare-wrap .button-primary:focus{background:#5a1ee0;border-color:#5a1ee0;color:#fff}
+.parcelflare-wrap a:not(.button):not(.nav-tab){color:#6d28ff}
+.parcelflare-log-entries code,.parcelflare-log code{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.parcelflare-log-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.parcelflare-log-actions form{margin:0}
