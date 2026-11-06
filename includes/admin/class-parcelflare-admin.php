@@ -63,7 +63,7 @@ class Parcelflare_Admin {
 	 * Menu under WooCommerce.
 	 */
 	public function menu() {
-		add_submenu_page( 'woocommerce', __( 'Parcelflare – Order Sync for Click & Drop', 'parcelflare' ), __( 'Parcelflare', 'parcelflare' ), self::CAP, self::SLUG, array( $this, 'render_page' ) );
+		add_submenu_page( 'woocommerce', __( 'Parcelflare – Royal Mail Click & Drop for WooCommerce', 'parcelflare' ), __( 'Parcelflare', 'parcelflare' ), self::CAP, self::SLUG, array( $this, 'render_page' ) );
 	}
 
 	/**

@@ -2,7 +2,7 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Parcelflare – Order Sync for Click & Drop 0.1.1\n"
+"Project-Id-Version: Parcelflare – Order Sync for Click & Drop 0.1.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/parcelflare\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -815,4 +815,24 @@ msgstr ""
 #. translators: %s: error list.
 #: includes/class-parcelflare-sync-service.php:447
 msgid "no reason given"
+msgstr ""
+
+#: includes/class-parcelflare-reviews.php
+msgid "Enjoying Parcelflare? A short review on WordPress.org helps other WooCommerce stores find it."
+msgstr ""
+
+#: includes/class-parcelflare-reviews.php
+msgid "Leave a review"
+msgstr ""
+
+#: includes/class-parcelflare-reviews.php
+msgid "Maybe later"
+msgstr ""
+
+#: includes/class-parcelflare-reviews.php
+msgid "Don't ask again"
+msgstr ""
+
+#: includes/class-parcelflare-reviews.php
+msgid "Parcelflare – Royal Mail Click & Drop for WooCommerce"
 msgstr ""

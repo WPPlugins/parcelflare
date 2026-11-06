@@ -53,6 +53,7 @@ class Parcelflare_Plugin {
 		$this->sync->hooks();
 		Parcelflare_Alerts::hooks();
 		Parcelflare_Health::hooks();
+		Parcelflare_Reviews::hooks();
 		add_action( self::DAILY_HOOK, array( 'Parcelflare_Logger', 'purge' ) );
 		add_action( 'init', array( $this, 'schedule_maintenance' ) );
 
@@ -101,6 +102,7 @@ class Parcelflare_Plugin {
 	 */
 	public static function activate() {
 		Parcelflare_Logger::install();
+		Parcelflare_Reviews::record_install();
 		if ( false === get_option( Parcelflare_Settings::OPTION ) ) {
 			add_option( Parcelflare_Settings::OPTION, Parcelflare_Settings::defaults(), '', false );
 		}

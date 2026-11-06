@@ -1,19 +1,23 @@
-=== Parcelflare – Order Sync for Click & Drop ===
+=== Parcelflare – Royal Mail Click & Drop for WooCommerce ===
 Contributors: parcelflare
-Tags: woocommerce, shipping, order sync, fulfilment, shipping labels
+Tags: woocommerce, royal mail, shipping, shipping labels, click and drop
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 0.1.1
+Stable tag: 0.1.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Orders sent to Click & Drop automatically, and a flare goes up if one fails.
+Sync WooCommerce orders to Royal Mail Click & Drop automatically. Print shipping labels without copying addresses by hand.
 
 == Description ==
 
-Parcelflare pushes your WooCommerce orders into your Royal Mail Click & Drop account using the official Click & Drop API, so you can print labels without copying addresses by hand.
+Parcelflare connects your WooCommerce store to Royal Mail Click & Drop using the official Click & Drop API. New orders are sent to your Click & Drop account automatically, so you can print Royal Mail shipping labels without copying customer addresses by hand.
+
+**Who it is for**
+
+UK WooCommerce store owners who ship with Royal Mail and already use (or want to use) Click & Drop for labels, rather than typing every order into Click & Drop or relying on the built-in sales-channel import alone.
 
 **Features**
 
@@ -56,7 +60,15 @@ Royal Mail privacy notice: https://www.royalmail.com/privacy-notice
 
 = Do I need a Click & Drop account? =
 
-Yes. Click & Drop is free to use with a Royal Mail account; you pay Royal Mail for postage as usual.
+Yes. Click & Drop is free to use with a Royal Mail business account; you pay Royal Mail for postage as usual. Parcelflare uses the Click & Drop API key from Settings > Integrations inside Click & Drop.
+
+= Is this the same as Royal Mail's built-in WooCommerce sales channel? =
+
+No. Royal Mail's own channel pulls orders into Click & Drop over the WooCommerce REST API. Parcelflare works the other way: your store pushes each order to Click & Drop with your API key. Many stores use Parcelflare when the built-in channel disconnects, stops importing, or is not available for their account.
+
+= Does this calculate Royal Mail shipping rates at checkout? =
+
+No. Parcelflare syncs paid (or ready-to-ship) orders into Click & Drop for label printing. For live Royal Mail rates at cart and checkout, use a separate shipping-rates plugin alongside it.
 
 = What happens if Click & Drop is down? =
 
@@ -78,6 +90,10 @@ The plugin stores the Click & Drop order identifier on the WooCommerce order and
 
 Set a default item weight on the settings page. Orders over 30 kg are flagged rather than sent.
 
+= Does it work with HPOS? =
+
+Yes. It is tested with WooCommerce High-Performance Order Storage and with classic order posts.
+
 == Screenshots ==
 
 1. Settings: connection status, API key, which order statuses are sent to Click & Drop, and parcel weights.
@@ -89,10 +105,15 @@ Set a default item weight on the settings page. Orders over 30 kg are flagged ra
 
 == Upgrade Notice ==
 
-= 0.1.1 =
-Retry attempts and log retention are now settings with no upper limit. Adds CSV export of the sync log and a health check.
+= 0.1.2 =
+Clearer WordPress.org listing for Royal Mail Click & Drop search, plus a gentle review reminder after real use. No changes to sync behaviour.
 
 == Changelog ==
+
+= 0.1.2 =
+* Readme and plugin name clarified for Royal Mail Click & Drop / WooCommerce shipping-label search.
+* Optional dismissible review prompt after 10 successful syncs and 7 days (Parcelflare and WooCommerce order screens only).
+* Install timestamp recorded for the review milestone; cleaned up on uninstall.
 
 = 0.1.1 =
 * Retry attempts and log retention are now settings with no upper limit (log can be kept forever).

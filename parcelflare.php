@@ -1,8 +1,8 @@
 <?php
 /**
- * Plugin Name:       Parcelflare – Order Sync for Click & Drop
- * Description:       Orders sent to Click &amp; Drop automatically, and a flare goes up if one fails. Works with Royal Mail Click &amp; Drop; not affiliated with or endorsed by Royal Mail.
- * Version:           0.1.1
+ * Plugin Name:       Parcelflare – Royal Mail Click & Drop for WooCommerce
+ * Description:       Sync WooCommerce orders to Royal Mail Click &amp; Drop automatically. Print shipping labels without copying addresses by hand. Not affiliated with or endorsed by Royal Mail.
+ * Version:           0.1.2
  * Requires at least: 6.4
  * Requires PHP:      7.4
  * Requires Plugins:  woocommerce
@@ -22,7 +22,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'PARCELFLARE_VERSION', '0.1.1' );
+define( 'PARCELFLARE_VERSION', '0.1.2' );
 define( 'PARCELFLARE_FILE', __FILE__ );
 define( 'PARCELFLARE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'PARCELFLARE_URL', plugin_dir_url( __FILE__ ) );
@@ -36,6 +36,7 @@ require_once PARCELFLARE_DIR . 'includes/class-parcelflare-order-mapper.php';
 require_once PARCELFLARE_DIR . 'includes/class-parcelflare-sync-service.php';
 require_once PARCELFLARE_DIR . 'includes/class-parcelflare-alerts.php';
 require_once PARCELFLARE_DIR . 'includes/class-parcelflare-health.php';
+require_once PARCELFLARE_DIR . 'includes/class-parcelflare-reviews.php';
 require_once PARCELFLARE_DIR . 'includes/class-parcelflare-plugin.php';
 
 register_activation_hook( __FILE__, array( 'Parcelflare_Plugin', 'activate' ) );
