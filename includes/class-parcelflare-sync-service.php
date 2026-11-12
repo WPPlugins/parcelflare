@@ -29,6 +29,7 @@ class Parcelflare_Sync_Service {
 	const STATUS_FAILED    = 'failed';
 	const STATUS_ATTENTION = 'attention';
 	const STATUS_SKIPPED   = 'skipped';
+	const STATUS_UNKNOWN   = 'unknown';
 
 	/** @var Parcelflare_Api_Client|null Injected client (tests). */
 	private $client;
@@ -78,6 +79,7 @@ class Parcelflare_Sync_Service {
 			self::STATUS_FAILED    => __( 'Failed', 'parcelflare' ),
 			self::STATUS_ATTENTION => __( 'Needs attention', 'parcelflare' ),
 			self::STATUS_SKIPPED   => __( 'Not sent', 'parcelflare' ),
+			self::STATUS_UNKNOWN   => __( 'Needs a check', 'parcelflare' ),
 		);
 	}
 
@@ -290,16 +292,22 @@ class Parcelflare_Sync_Service {
 		$client   = $this->client();
 		$attempts = (int) $order->get_meta( self::META_ATTEMPTS );
 
-		// A previous attempt may have reached Click & Drop before failing: look it up to avoid duplicates.
-		if ( $attempts > 0 && 'yes' === $order->get_meta( self::META_AMBIGUOUS ) && ! empty( $payload['orderReference'] ) ) {
+		// A previous attempt may have reached Click & Drop. Look the reference up before creating.
+		// Anything other than a definite "not found" must not create: a failed lookup leaves the
+		// order for a manual check. Manual sync uses the same path and does not create blindly.
+		if ( $this->needs_prior_lookup( $order ) && ! empty( $payload['orderReference'] ) ) {
 			$lookup = $client->get_orders_by_reference( array( $payload['orderReference'] ) );
-			if ( $lookup->ok() && is_array( $lookup->data ) ) {
-				foreach ( $lookup->data as $remote ) {
-					if ( isset( $remote['orderReference'], $remote['orderIdentifier'] ) && (string) $remote['orderReference'] === (string) $payload['orderReference'] ) {
-						Parcelflare_Logger::log( 'info', 'recovered', __( 'Order was already in Click & Drop from an earlier attempt; linked it instead of creating a duplicate.', 'parcelflare' ), $order_id, array( 'orderIdentifier' => $remote['orderIdentifier'] ) );
-						return $this->mark_synced( $order, $remote );
-					}
+			$linked = $this->match_lookup( $lookup, $payload['orderReference'] );
+			if ( is_array( $linked ) ) {
+				Parcelflare_Logger::log( 'info', 'recovered', __( 'Order was already in Click & Drop from an earlier attempt; linked it instead of creating a duplicate.', 'parcelflare' ), $order_id, array( 'orderIdentifier' => $linked['orderIdentifier'] ) );
+				return $this->mark_synced( $order, $linked );
+			}
+			if ( 'not_found' !== $lookup->error ) {
+				if ( $lookup->ok() ) {
+					$lookup->error   = 'unexpected';
+					$lookup->message = __( 'Click & Drop did not confirm that this order is missing.', 'parcelflare' );
 				}
+				return $this->hold_unknown( $order, $lookup );
 			}
 		}
 
@@ -371,6 +379,95 @@ class Parcelflare_Sync_Service {
 				'response'    => $result->data,
 			)
 		);
+	}
+
+	/**
+	 * Whether this attempt must look the order up before it may create one.
+	 *
+	 * True after an ambiguous create (timeout or lost response) and while the order
+	 * is waiting for a manual check. A manual retry resets the attempt count but
+	 * does not clear that flag, so it still looks up first.
+	 *
+	 * @param WC_Order $order Order.
+	 * @return bool
+	 */
+	private function needs_prior_lookup( WC_Order $order ) {
+		return 'yes' === (string) $order->get_meta( self::META_AMBIGUOUS ) || self::STATUS_UNKNOWN === (string) $order->get_meta( self::META_STATUS );
+	}
+
+	/**
+	 * Matching Click & Drop order from a successful lookup, or null.
+	 *
+	 * @param Parcelflare_Api_Result $lookup    Lookup result.
+	 * @param string                 $reference Order reference we asked for.
+	 * @return array|null
+	 */
+	private function match_lookup( Parcelflare_Api_Result $lookup, $reference ) {
+		if ( ! $lookup->ok() || ! is_array( $lookup->data ) ) {
+			return null;
+		}
+		foreach ( $lookup->data as $remote ) {
+			if ( is_array( $remote ) && isset( $remote['orderReference'], $remote['orderIdentifier'] ) && (string) $remote['orderReference'] === (string) $reference ) {
+				return $remote;
+			}
+		}
+		return null;
+	}
+
+	/**
+	 * Stop automatic retries. The order may already exist in Click & Drop, and the
+	 * lookup that would tell us did not succeed. A later manual sync looks up again.
+	 *
+	 * @param WC_Order               $order  Order.
+	 * @param Parcelflare_Api_Result $lookup Failed or inconclusive lookup.
+	 * @return string
+	 */
+	private function hold_unknown( WC_Order $order, Parcelflare_Api_Result $lookup ) {
+		$order_id = $order->get_id();
+		$why      = $lookup->message ? $lookup->message : __( 'the lookup did not return a definite result', 'parcelflare' );
+		$message  = sprintf(
+			/* translators: %s: why the Click & Drop lookup failed. */
+			__( 'Could not check whether this order is already in Click & Drop (%s), so it was not sent again. Outcome unknown: it needs a manual check. Use Send to Click & Drop when you are ready. That looks the order up again and only creates it if Click & Drop says it is not there.', 'parcelflare' ),
+			rtrim( $why, '. ' )
+		);
+		$order->update_meta_data( self::META_STATUS, self::STATUS_UNKNOWN );
+		$order->update_meta_data( self::META_ERROR, $message );
+		$order->update_meta_data( self::META_AMBIGUOUS, 'yes' );
+		$order->delete_meta_data( self::META_NEXT_RETRY );
+		$order->save();
+		if ( 'auth' === $lookup->error ) {
+			update_option( 'parcelflare_auth_failed', time(), false );
+		}
+		if ( function_exists( 'as_unschedule_all_actions' ) ) {
+			as_unschedule_all_actions(
+				self::HOOK,
+				array(
+					'order_id' => $order_id,
+					'manual'   => false,
+				),
+				self::GROUP
+			);
+			as_unschedule_all_actions(
+				self::HOOK,
+				array(
+					'order_id' => $order_id,
+					'manual'   => true,
+				),
+				self::GROUP
+			);
+		}
+		Parcelflare_Logger::log(
+			'warning',
+			'lookup_failed',
+			$message,
+			$order_id,
+			array(
+				'http_status' => $lookup->status,
+				'error'       => $lookup->error,
+			)
+		);
+		Parcelflare_Alerts::raise( $order_id, $message );
+		return self::STATUS_UNKNOWN;
 	}
 
 	/**

@@ -9,7 +9,7 @@
 .parcelflare-badge{display:inline-block;padding:2px 8px;border-radius:10px;background:#f0f0f1;font-size:12px}
 .parcelflare-badge-synced{background:#b6f23a;color:#14112b}
 .parcelflare-badge-queued,.parcelflare-badge-retrying{background:#f8dda7;color:#573b00}
-.parcelflare-badge-failed,.parcelflare-badge-attention{background:#eba3a3;color:#761919}
+.parcelflare-badge-failed,.parcelflare-badge-attention,.parcelflare-badge-unknown{background:#eba3a3;color:#761919}
 .parcelflare-error{color:#b32d2e}
 .parcelflare-level{display:inline-block;padding:1px 8px;border-radius:3px;font-size:12px;background:#f0f0f1}
 .parcelflare-level-error{background:#facfd2;color:#8a2424}.parcelflare-level-warning{background:#fcf0c3;color:#6e5100}

@@ -5,7 +5,7 @@ Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 0.1.2
+Stable tag: 0.1.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -23,7 +23,7 @@ UK WooCommerce store owners who ship with Royal Mail and already use (or want to
 
 * Automatic sync when an order reaches the statuses you choose (default: Processing).
 * Background queue (Action Scheduler) with automatic retries and exponential back-off, honouring API rate limits. You choose how many attempts to make.
-* Duplicate protection: an order is never created twice in Click & Drop, even after timeouts.
+* Duplicate protection: after a timeout or lost response, the order is looked up by reference before it is created again. If that lookup fails, the order is held for a manual check instead of being created twice.
 * Email digest and admin notice when an order fails to sync, with a one-click retry.
 * Sync log page with filtering, search and CSV export. You choose how long to keep it, or keep it forever.
 * Health check every 6 hours: warns you if the API key stops working and sends any recent order that was missed.
@@ -76,7 +76,7 @@ The order stays in the queue and is retried automatically with increasing delays
 
 = Will an order ever be sent twice? =
 
-The plugin stores the Click & Drop order identifier on the WooCommerce order and, after any uncertain failure such as a timeout, checks Click & Drop for the order reference before re-sending.
+The plugin stores the Click & Drop order identifier on the WooCommerce order and, after any uncertain failure such as a timeout, checks Click & Drop for the order reference before creating it again. If that check fails, the order is not created.
 
 = How many times is a failed order retried? =
 
@@ -105,10 +105,16 @@ Yes. It is tested with WooCommerce High-Performance Order Storage and with class
 
 == Upgrade Notice ==
 
+= 0.1.3 =
+If a retry cannot tell whether an order is already in Click & Drop, it is held for a manual check instead of being created again.
+
 = 0.1.2 =
 Clearer WordPress.org listing for Royal Mail Click & Drop search, plus a gentle review reminder after real use. No changes to sync behaviour.
 
 == Changelog ==
+
+= 0.1.3 =
+* After an uncertain send, a failed reference lookup no longer creates the order again. The order is held as outcome unknown and needs a manual check. Automatic retries stop. Send to Click & Drop looks the order up again and creates it only when Click & Drop says it is not there.
 
 = 0.1.2 =
 * Readme and plugin name clarified for Royal Mail Click & Drop / WooCommerce shipping-label search.

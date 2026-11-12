@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Parcelflare – Royal Mail Click & Drop for WooCommerce
  * Description:       Sync WooCommerce orders to Royal Mail Click &amp; Drop automatically. Print shipping labels without copying addresses by hand. Not affiliated with or endorsed by Royal Mail.
- * Version:           0.1.2
+ * Version:           0.1.3
  * Requires at least: 6.4
  * Requires PHP:      7.4
  * Requires Plugins:  woocommerce
@@ -22,7 +22,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'PARCELFLARE_VERSION', '0.1.2' );
+define( 'PARCELFLARE_VERSION', '0.1.3' );
 define( 'PARCELFLARE_FILE', __FILE__ );
 define( 'PARCELFLARE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'PARCELFLARE_URL', plugin_dir_url( __FILE__ ) );
