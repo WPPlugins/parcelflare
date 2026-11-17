@@ -15,6 +15,8 @@ foreach ( array( 'parcelflare_settings', 'parcelflare_db_version', 'parcelflare_
 }
 $wpdb->query( "DELETE FROM {$wpdb->options} WHERE option_name LIKE 'parcelflare\\_lock\\_%'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 delete_metadata( 'user', 0, 'parcelflare_dismissed_setup_notice', '', true );
+delete_metadata( 'user', 0, 'parcelflare_dismissed_pro_notice', '', true );
+delete_metadata( 'user', 0, 'parcelflare_dismissed_pro_order_tip', '', true );
 delete_metadata( 'user', 0, 'parcelflare_dismissed_review_notice', '', true );
 delete_metadata( 'user', 0, 'parcelflare_review_snooze_until', '', true );
 $wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}parcelflare_log" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.DirectDatabaseQuery.SchemaChange

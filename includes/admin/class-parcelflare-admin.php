@@ -15,6 +15,15 @@ class Parcelflare_Admin {
 	const CAP  = 'manage_woocommerce';
 	const SLUG = 'parcelflare';
 
+	/** User meta: this person has dismissed the settings-page Pro note. */
+	const PRO_DISMISS_META = 'parcelflare_dismissed_pro_notice';
+
+	/** User meta: this person has dismissed the order-screen Pro tip. */
+	const PRO_ORDER_TIP_META = 'parcelflare_dismissed_pro_order_tip';
+
+	/** Product page. No tracking parameters. */
+	const PRO_URL = 'https://parcelflare.pages.dev';
+
 	/** @var Parcelflare_Sync_Service */
 	private $sync;
 
@@ -39,6 +48,8 @@ class Parcelflare_Admin {
 		add_action( 'admin_post_parcelflare_retry_all', array( $this, 'handle_retry_all' ) );
 		add_action( 'admin_post_parcelflare_export_log', array( $this, 'handle_export_log' ) );
 		add_action( 'admin_post_parcelflare_dismiss_setup', array( 'Parcelflare_Alerts', 'handle_dismiss_setup' ) );
+		add_action( 'admin_post_parcelflare_dismiss_pro_notice', array( __CLASS__, 'handle_dismiss_pro_notice' ) );
+		add_action( 'admin_post_parcelflare_dismiss_pro_order_tip', array( __CLASS__, 'handle_dismiss_pro_order_tip' ) );
 		add_filter( 'plugin_action_links_' . plugin_basename( PARCELFLARE_FILE ), array( $this, 'action_links' ) );
 
 		// Orders: meta box, list column, bulk + single actions (HPOS and legacy screens).
@@ -100,8 +111,11 @@ class Parcelflare_Admin {
 	 * @return array
 	 */
 	public function action_links( $links ) {
-		array_unshift( $links, '<a href="' . esc_url( admin_url( 'admin.php?page=' . self::SLUG ) ) . '">' . esc_html__( 'Settings', 'parcelflare' ) . '</a>' );
-		return $links;
+		$out = array( '<a href="' . esc_url( admin_url( 'admin.php?page=' . self::SLUG ) ) . '">' . esc_html__( 'Settings', 'parcelflare' ) . '</a>' );
+		if ( ! self::pro_addon_is_active() ) {
+			$out[] = '<a href="' . esc_url( self::PRO_URL ) . '" target="_blank" rel="noopener">' . esc_html__( 'Get Pro', 'parcelflare' ) . '</a>';
+		}
+		return array_merge( $out, $links );
 	}
 
 	/**
@@ -137,6 +151,7 @@ class Parcelflare_Admin {
 		}
 		echo '</nav>';
 		if ( 'settings' === $tab ) {
+			$this->render_pro_notice();
 			$this->render_settings();
 		} elseif ( 'log' === $tab ) {
 			$this->render_log();
@@ -144,6 +159,95 @@ class Parcelflare_Admin {
 			do_action( 'parcelflare_render_tab_' . $tab );
 		}
 		echo '</div>';
+	}
+
+	/**
+	 * Whether the paid add-on plugin is active. Filtered so tests can pretend it is not.
+	 *
+	 * @return bool
+	 */
+	public static function pro_addon_is_active() {
+		$active = class_exists( 'Parcelflare_Pro', false );
+		return (bool) apply_filters( 'parcelflare_pro_addon_active', $active );
+	}
+
+	/**
+	 * Settings-tab note about Pro. Not an admin_notices callback, so it cannot appear on other screens.
+	 */
+	public function render_pro_notice() {
+		if ( ! current_user_can( self::CAP ) || self::pro_addon_is_active() ) {
+			return;
+		}
+		if ( get_user_meta( get_current_user_id(), self::PRO_DISMISS_META, true ) ) {
+			return;
+		}
+		$dismiss = wp_nonce_url( admin_url( 'admin-post.php?action=parcelflare_dismiss_pro_notice' ), 'parcelflare_dismiss_pro_notice' );
+		printf(
+			'<div class="notice notice-info"><p>%s <a href="%s" target="_blank" rel="noopener">%s</a> | <a href="%s">%s</a></p></div>',
+			esc_html__( 'Parcelflare Pro is a paid add-on that writes Royal Mail tracking numbers back to your orders and can send the customer a tracking link.', 'parcelflare' ),
+			esc_url( self::PRO_URL ),
+			esc_html__( 'See Parcelflare Pro', 'parcelflare' ),
+			esc_url( $dismiss ),
+			esc_html__( 'Dismiss', 'parcelflare' )
+		);
+	}
+
+	/**
+	 * Permanently hide the settings-page Pro note for this user.
+	 */
+	public static function handle_dismiss_pro_notice() {
+		if ( ! current_user_can( self::CAP ) ) {
+			wp_die( esc_html__( 'You do not have permission to do that.', 'parcelflare' ), 403 );
+		}
+		check_admin_referer( 'parcelflare_dismiss_pro_notice' );
+		update_user_meta( get_current_user_id(), self::PRO_DISMISS_META, 1 );
+		wp_safe_redirect( admin_url( 'admin.php?page=' . self::SLUG ) );
+		exit;
+	}
+
+	/**
+	 * Small note inside the order meta box after an order has been sent. Not an admin notice.
+	 *
+	 * @param WC_Order $order Order.
+	 */
+	public function render_pro_order_tip( $order ) {
+		if ( ! $order instanceof WC_Order || ! current_user_can( self::CAP ) || self::pro_addon_is_active() ) {
+			return;
+		}
+		if ( get_user_meta( get_current_user_id(), self::PRO_ORDER_TIP_META, true ) ) {
+			return;
+		}
+		$sent = (bool) $order->get_meta( Parcelflare_Sync_Service::META_IDENTIFIER )
+			|| Parcelflare_Sync_Service::STATUS_SYNCED === (string) $order->get_meta( Parcelflare_Sync_Service::META_STATUS );
+		if ( ! $sent ) {
+			return;
+		}
+		$dismiss = wp_nonce_url(
+			admin_url( 'admin-post.php?action=parcelflare_dismiss_pro_order_tip&order_id=' . $order->get_id() ),
+			'parcelflare_dismiss_pro_order_tip'
+		);
+		printf(
+			'<p class="description parcelflare-pro-tip">%s <a href="%s" target="_blank" rel="noopener">%s</a> | <a href="%s">%s</a></p>',
+			esc_html__( 'Want the tracking number written back automatically? Parcelflare Pro does that.', 'parcelflare' ),
+			esc_url( self::PRO_URL ),
+			esc_html__( 'See Parcelflare Pro', 'parcelflare' ),
+			esc_url( $dismiss ),
+			esc_html__( 'Dismiss', 'parcelflare' )
+		);
+	}
+
+	/**
+	 * Permanently hide the order-screen Pro tip for this user.
+	 */
+	public static function handle_dismiss_pro_order_tip() {
+		if ( ! current_user_can( self::CAP ) ) {
+			wp_die( esc_html__( 'You do not have permission to do that.', 'parcelflare' ), 403 );
+		}
+		check_admin_referer( 'parcelflare_dismiss_pro_order_tip' );
+		update_user_meta( get_current_user_id(), self::PRO_ORDER_TIP_META, 1 );
+		$back = wp_get_referer();
+		wp_safe_redirect( $back ? $back : admin_url( 'admin.php?page=' . self::SLUG ) );
+		exit;
 	}
 
 	/**
@@ -644,6 +748,7 @@ class Parcelflare_Admin {
 			printf( '<p><a class="button" href="%s">%s</a></p>', esc_url( self::retry_url( $order->get_id() ) ), esc_html__( 'Send to Click & Drop now', 'parcelflare' ) );
 		}
 		printf( '<p><a href="%s">%s</a></p>', esc_url( admin_url( 'admin.php?page=' . self::SLUG . '&tab=log&order_id=' . $order->get_id() ) ), esc_html__( 'View sync log', 'parcelflare' ) );
+		$this->render_pro_order_tip( $order );
 	}
 
 	/**

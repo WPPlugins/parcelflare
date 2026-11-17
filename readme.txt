@@ -5,7 +5,7 @@ Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 0.1.3
+Stable tag: 0.1.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -33,7 +33,11 @@ UK WooCommerce store owners who ship with Royal Mail and already use (or want to
 * Manual "Send to Click & Drop" order action and bulk action.
 * Works with High-Performance Order Storage (HPOS) and legacy order storage.
 
-All of the above is free, with no limits; you only need your own Click & Drop API key. A separate add-on from the author, Parcelflare Pro, adds tracking numbers written back to orders and is not needed for anything described here.
+All of the above is free, with no limits; you only need your own Click & Drop API key.
+
+**Parcelflare Pro**
+
+Parcelflare Pro is a separate, paid add-on from the same author. It is not needed for any of the features above. Pro writes Royal Mail tracking numbers back onto your WooCommerce orders, and can send the customer a tracking-link note. It can also optionally mark the order Completed, and optionally warn you about a likely size or weight surcharge before the order is sent. Details and current prices: https://parcelflare.pages.dev
 
 Royal Mail and Click & Drop are trademarks of Royal Mail Group Ltd. Parcelflare is an independent product and is not affiliated with, endorsed by or sponsored by Royal Mail Group Ltd.
 
@@ -105,6 +109,9 @@ Yes. It is tested with WooCommerce High-Performance Order Storage and with class
 
 == Upgrade Notice ==
 
+= 0.1.4 =
+Short Parcelflare Pro note in the readme, and a dismissible link on the settings page. No changes to sync behaviour.
+
 = 0.1.3 =
 If a retry cannot tell whether an order is already in Click & Drop, it is held for a manual check instead of being created again.
 
@@ -112,6 +119,11 @@ If a retry cannot tell whether an order is already in Click & Drop, it is held f
 Clearer WordPress.org listing for Royal Mail Click & Drop search, plus a gentle review reminder after real use. No changes to sync behaviour.
 
 == Changelog ==
+
+= 0.1.4 =
+* Added a short Parcelflare Pro section to the readme, with a link to the product page.
+* Optional dismissible note about Pro on the Parcelflare settings page, a Get Pro link on the Plugins screen, and an optional tip on orders that have been sent.
+* Thanks to PeepSo for flagging the failed-lookup bug that was fixed in 0.1.3. After an uncertain send, if the reference lookup fails, the order is held as outcome unknown and needs a manual check, instead of being created again.
 
 = 0.1.3 =
 * After an uncertain send, a failed reference lookup no longer creates the order again. The order is held as outcome unknown and needs a manual check. Automatic retries stop. Send to Click & Drop looks the order up again and creates it only when Click & Drop says it is not there.
