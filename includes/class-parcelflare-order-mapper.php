@@ -16,11 +16,16 @@ class Parcelflare_Order_Mapper {
 	const MAX_WEIGHT_G = 30000;
 
 	/** Product meta keys for customs data (core feature). */
-	const META_HS_CODE      = '_parcelflare_hs_code';
-	const META_FORMAT       = '_parcelflare_package_format';
-	const FORMAT_RANK       = array( 'letter', 'largeLetter', 'smallParcel', 'mediumParcel', 'largeParcel', 'parcel' );
-	const META_ORIGIN       = '_parcelflare_origin_country';
-	const META_CUSTOMS_DESC = '_parcelflare_customs_description';
+	const META_HS_CODE                      = '_parcelflare_hs_code';
+	const META_FORMAT                       = '_parcelflare_package_format';
+	const FORMAT_RANK                       = array( 'letter', 'largeLetter', 'smallParcel', 'mediumParcel', 'largeParcel', 'parcel' );
+	const META_ORIGIN                       = '_parcelflare_origin_country';
+	const META_CUSTOMS_DESC                 = '_parcelflare_customs_description';
+	const META_MANUFACTURER_ID              = '_parcelflare_manufacturer_id';
+	const META_STANDARDISED_MANUFACTURER_ID = '_parcelflare_standardised_manufacturer_id';
+
+	/** ProductItemRequest manufacturer-id maxLength (both the standardised and non-standardised fields). */
+	const MANUFACTURER_ID_MAX = 50;
 
 	/**
 	 * Warnings collected during the last map() call (e.g. default weights applied).
@@ -359,12 +364,25 @@ class Parcelflare_Order_Mapper {
 		};
 		$desc   = $meta( self::META_CUSTOMS_DESC );
 		$origin = strtoupper( $meta( self::META_ORIGIN ) );
-		return array(
+		$fields = array(
 			'customsDescription'         => self::trunc( '' !== $desc ? $desc : $item->get_name(), 50 ),
 			'customsCode'                => self::trunc( preg_replace( '/[^0-9]/', '', $meta( self::META_HS_CODE ) ), 10 ),
 			'originCountryCode'          => self::trunc( Parcelflare_Countries::for_order( '' !== $origin ? $origin : (string) Parcelflare_Settings::get( 'origin_country' ) ), 3 ),
 			'customsDeclarationCategory' => (string) Parcelflare_Settings::get( 'customs_category' ),
 		);
+		// The API requires NonStandardisedManufacturerId for EU e-commerce goods, separately from SKU.
+		// It does not say a SKU may stand in for it, so a blank value is left off the line.
+		// StandardisedManufacturerId (GTIN/EAN/UPC) is optional. Click & Drop copies it into the
+		// non-standardised field only when that field is absent; this plugin does not copy it.
+		$manufacturer = self::manufacturer_id( $meta( self::META_MANUFACTURER_ID ) );
+		if ( '' !== $manufacturer ) {
+			$fields['NonStandardisedManufacturerId'] = $manufacturer;
+		}
+		$standardised = self::manufacturer_id( $meta( self::META_STANDARDISED_MANUFACTURER_ID ) );
+		if ( '' !== $standardised ) {
+			$fields['StandardisedManufacturerId'] = $standardised;
+		}
+		return $fields;
 	}
 
 	/**
@@ -444,6 +462,18 @@ class Parcelflare_Order_Mapper {
 	 */
 	private function error( $code, $message, $outcome ) {
 		return new WP_Error( 'parcelflare_' . $code, $message, array( 'outcome' => $outcome ) );
+	}
+
+	/**
+	 * Sanitise a manufacturer id to the ProductItemRequest maxLength (50).
+	 *
+	 * Used for NonStandardisedManufacturerId and StandardisedManufacturerId.
+	 *
+	 * @param string $value Raw value.
+	 * @return string
+	 */
+	public static function manufacturer_id( $value ) {
+		return self::trunc( sanitize_text_field( (string) $value ), self::MANUFACTURER_ID_MAX );
 	}
 
 	/**

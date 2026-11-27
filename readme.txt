@@ -5,7 +5,7 @@ Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 0.1.4
+Stable tag: 0.1.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -28,7 +28,7 @@ UK WooCommerce store owners who ship with Royal Mail and already use (or want to
 * Sync log page with filtering, search and CSV export. You choose how long to keep it, or keep it forever.
 * Health check every 6 hours: warns you if the API key stops working and sends any recent order that was missed.
 * Default parcel weight for products with no weight, and a 30 kg per-parcel safety check.
-* International orders: customs line items, HS codes, country of origin and IOSS for EU destinations.
+* International orders: customs line items, HS codes, country of origin, manufacturer ID and IOSS for EU destinations.
 * Map WooCommerce shipping methods to Click & Drop service codes.
 * Manual "Send to Click & Drop" order action and bulk action.
 * Works with High-Performance Order Storage (HPOS) and legacy order storage.
@@ -94,6 +94,10 @@ The plugin stores the Click & Drop order identifier on the WooCommerce order and
 
 Set a default item weight on the settings page. Orders over 30 kg are flagged rather than sent.
 
+= Why does Click & Drop stop an EU order at Apply postage? =
+
+From 1 November 2026, Royal Mail requires a SKU and a non-standardised manufacturer ID on every item sent to the EU as e-commerce goods (business to consumer). The manufacturer ID is the manufacturer's own product code, not a barcode. Add it under Product data > Shipping, next to the HS code. A variation uses its own value when one is set, and the parent product's value otherwise. Leave it blank and Parcelflare omits it, which is the same as before. The SKU is not copied into this field.
+
 = Does it work with HPOS? =
 
 Yes. It is tested with WooCommerce High-Performance Order Storage and with classic order posts.
@@ -109,6 +113,9 @@ Yes. It is tested with WooCommerce High-Performance Order Storage and with class
 
 == Upgrade Notice ==
 
+= 0.1.5 =
+Product field for the manufacturer ID Royal Mail requires on EU business-to-consumer customs declarations from 1 November 2026.
+
 = 0.1.4 =
 Short Parcelflare Pro note in the readme, and a dismissible link on the settings page. No changes to sync behaviour.
 
@@ -119,6 +126,10 @@ If a retry cannot tell whether an order is already in Click & Drop, it is held f
 Clearer WordPress.org listing for Royal Mail Click & Drop search, plus a gentle review reminder after real use. No changes to sync behaviour.
 
 == Changelog ==
+
+= 0.1.5 =
+* Added: Manufacturer ID field for Royal Mail EU B2C customs.
+* Optional standardised manufacturer ID (GTIN, EAN or UPC) on the same product screen. Both are sent only when filled in.
 
 = 0.1.4 =
 * Added a short Parcelflare Pro section to the readme, with a link to the product page.

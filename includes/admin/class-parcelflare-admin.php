@@ -864,6 +864,24 @@ class Parcelflare_Admin {
 		);
 		woocommerce_wp_text_input(
 			array(
+				'id'                => Parcelflare_Order_Mapper::META_MANUFACTURER_ID,
+				'label'             => __( 'Manufacturer ID (non-standardised)', 'parcelflare' ),
+				'desc_tip'          => true,
+				'description'       => __( 'The manufacturer\'s own product code, not a barcode or the SKU. Royal Mail requires this for EU e-commerce goods from 1 November 2026 (max 50 characters). Leave blank to omit it. A variation uses its own value, or the parent product\'s when that is blank.', 'parcelflare' ),
+				'custom_attributes' => array( 'maxlength' => Parcelflare_Order_Mapper::MANUFACTURER_ID_MAX ),
+			)
+		);
+		woocommerce_wp_text_input(
+			array(
+				'id'                => Parcelflare_Order_Mapper::META_STANDARDISED_MANUFACTURER_ID,
+				'label'             => __( 'Manufacturer ID (standardised)', 'parcelflare' ),
+				'desc_tip'          => true,
+				'description'       => __( 'Optional GTIN, EAN or UPC (max 50 characters). Leave blank to omit it. If the non-standardised ID is empty, Click & Drop uses this value instead.', 'parcelflare' ),
+				'custom_attributes' => array( 'maxlength' => Parcelflare_Order_Mapper::MANUFACTURER_ID_MAX ),
+			)
+		);
+		woocommerce_wp_text_input(
+			array(
 				'id'                => Parcelflare_Order_Mapper::META_CUSTOMS_DESC,
 				'label'             => __( 'Customs description', 'parcelflare' ),
 				'desc_tip'          => true,
@@ -903,6 +921,12 @@ class Parcelflare_Admin {
 		}
 		if ( isset( $_POST[ Parcelflare_Order_Mapper::META_ORIGIN ] ) ) {
 			$product->update_meta_data( Parcelflare_Order_Mapper::META_ORIGIN, substr( strtoupper( preg_replace( '/[^A-Za-z]/', '', sanitize_text_field( wp_unslash( $_POST[ Parcelflare_Order_Mapper::META_ORIGIN ] ) ) ) ), 0, 3 ) );
+		}
+		if ( isset( $_POST[ Parcelflare_Order_Mapper::META_MANUFACTURER_ID ] ) ) {
+			$product->update_meta_data( Parcelflare_Order_Mapper::META_MANUFACTURER_ID, Parcelflare_Order_Mapper::manufacturer_id( wp_unslash( $_POST[ Parcelflare_Order_Mapper::META_MANUFACTURER_ID ] ) ) );
+		}
+		if ( isset( $_POST[ Parcelflare_Order_Mapper::META_STANDARDISED_MANUFACTURER_ID ] ) ) {
+			$product->update_meta_data( Parcelflare_Order_Mapper::META_STANDARDISED_MANUFACTURER_ID, Parcelflare_Order_Mapper::manufacturer_id( wp_unslash( $_POST[ Parcelflare_Order_Mapper::META_STANDARDISED_MANUFACTURER_ID ] ) ) );
 		}
 		if ( isset( $_POST[ Parcelflare_Order_Mapper::META_CUSTOMS_DESC ] ) ) {
 			$product->update_meta_data( Parcelflare_Order_Mapper::META_CUSTOMS_DESC, Parcelflare_Order_Mapper::trunc( sanitize_text_field( wp_unslash( $_POST[ Parcelflare_Order_Mapper::META_CUSTOMS_DESC ] ) ), 50 ) );
