@@ -4,7 +4,16 @@
 .parcelflare-card-value{display:block;font-size:20px;font-weight:600;margin-top:4px}
 .parcelflare-card-value.is-ok{color:#007017}.parcelflare-card-value.is-bad{color:#b32d2e}
 .parcelflare-inline{display:inline-block;margin-right:12px}
-.parcelflare-test{margin-top:-8px}
+.parcelflare-save-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 0}
+.parcelflare-save-actions .button{margin:0}
+.parcelflare-settings > .parcelflare-save-actions{margin:16px 0}
+.parcelflare-checklist{background:#f7f5ff;border:1px solid #dcdcde;border-top:3px solid #6d28ff;border-radius:4px;padding:12px 16px 4px;margin:16px 0;max-width:640px}
+.parcelflare-checklist h2{margin:0 0 4px;font-size:16px;color:#14112b}
+.parcelflare-checklist > p{margin:0 0 8px;color:#14112b}
+.parcelflare-checklist ul{margin:0 0 8px;padding:0;list-style:none}
+.parcelflare-checklist li{margin:4px 0;font-size:14px}
+.parcelflare-checklist li.is-done{color:#007017}
+.parcelflare-checklist li.is-todo{color:#646970}
 .parcelflare-advanced{margin:12px 0}.parcelflare-advanced summary{cursor:pointer;font-weight:600}
 .parcelflare-badge{display:inline-block;padding:2px 8px;border-radius:10px;background:#f0f0f1;font-size:12px}
 .parcelflare-badge-synced{background:#b6f23a;color:#14112b}

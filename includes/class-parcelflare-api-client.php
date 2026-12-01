@@ -45,8 +45,7 @@ class Parcelflare_Api_Client {
 	}
 
 	/**
-	 * GET /version — used for "Test connection". Note: the spec lists this endpoint as unauthenticated,
-	 * so we additionally call GET /orders?pageSize=1 to verify the key.
+	 * Confirm the API key. GET /version is unauthenticated in the spec, so this calls GET /orders.
 	 *
 	 * @return Parcelflare_Api_Result
 	 */

@@ -21,6 +21,12 @@ class Parcelflare_Admin {
 	/** User meta: this person has dismissed the order-screen Pro tip. */
 	const PRO_ORDER_TIP_META = 'parcelflare_dismissed_pro_order_tip';
 
+	/** User meta: this person has dismissed the settings-page setup checklist. */
+	const CHECKLIST_DISMISS_META = 'parcelflare_dismissed_setup_checklist';
+
+	/** Option written when a connection test succeeds (service code => name). */
+	const SERVICE_CODES_OPTION = 'parcelflare_service_codes';
+
 	/** Product page. No tracking parameters. */
 	const PRO_URL = 'https://parcelflare.pages.dev';
 
@@ -43,7 +49,8 @@ class Parcelflare_Admin {
 		add_action( 'admin_menu', array( $this, 'menu' ), 60 );
 		add_action( 'admin_init', array( $this, 'register_settings' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'assets' ) );
-		add_action( 'admin_post_parcelflare_test_connection', array( $this, 'handle_test_connection' ) );
+		add_action( 'admin_post_parcelflare_save_settings', array( $this, 'handle_save_settings' ) );
+		add_action( 'admin_post_parcelflare_dismiss_setup_checklist', array( __CLASS__, 'handle_dismiss_setup_checklist' ) );
 		add_action( 'admin_post_parcelflare_retry', array( $this, 'handle_retry' ) );
 		add_action( 'admin_post_parcelflare_retry_all', array( $this, 'handle_retry_all' ) );
 		add_action( 'admin_post_parcelflare_export_log', array( $this, 'handle_export_log' ) );
@@ -284,13 +291,22 @@ class Parcelflare_Admin {
 	 */
 	private function render_summary() {
 		$problems = count( Parcelflare_Alerts::problems() );
-		$recent   = Parcelflare_Logger::query(
-			array(
-				'level'    => 'success',
-				'per_page' => 1,
-			)
-		);
-		$last     = $recent['items'] ? $recent['items'][0]['created_at'] : '';
+		$last     = '';
+		// A successful connection test is also logged as success, with no order. Only a sent order counts.
+		if ( (int) get_option( Parcelflare_Reviews::SYNCED_OPTION, 0 ) > 0 ) {
+			$recent = Parcelflare_Logger::query(
+				array(
+					'level'    => 'success',
+					'per_page' => 50,
+				)
+			);
+			foreach ( $recent['items'] as $row ) {
+				if ( ! empty( $row['order_id'] ) ) {
+					$last = $row['created_at'];
+					break;
+				}
+			}
+		}
 		echo '<div class="parcelflare-cards">';
 		printf(
 			'<div class="parcelflare-card"><span class="parcelflare-card-label">%s</span><span class="parcelflare-card-value %s">%s</span></div>',
@@ -320,19 +336,22 @@ class Parcelflare_Admin {
 		$s        = Parcelflare_Settings::all();
 		$name     = Parcelflare_Settings::OPTION;
 		$statuses = wc_get_order_statuses();
+		$this->render_setup_checklist();
 		$this->render_summary();
-		echo '<form method="post" action="options.php" class="parcelflare-settings">';
-		settings_fields( 'parcelflare' );
+		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="parcelflare-settings">';
+		wp_nonce_field( 'parcelflare_save_settings' );
+		echo '<input type="hidden" name="action" value="parcelflare_save_settings">';
 
 		echo '<h2>' . esc_html__( 'Connection', 'parcelflare' ) . '</h2><table class="form-table" role="presentation">';
 		$this->row(
 			__( 'API key', 'parcelflare' ),
 			sprintf(
-				'<input type="password" class="regular-text" name="%1$s[api_key]" value="" autocomplete="new-password" placeholder="%2$s"> <label><input type="checkbox" name="%1$s[api_key_clear]" value="1"> %3$s</label><p class="description">%4$s</p>',
+				'<input type="password" class="regular-text" name="%1$s[api_key]" value="" autocomplete="new-password" placeholder="%2$s"> <label><input type="checkbox" name="%1$s[api_key_clear]" value="1"> %3$s</label><p class="description">%4$s</p>%5$s',
 				esc_attr( $name ),
 				esc_attr( $s['api_key'] ? sprintf( '•••••••• %s', substr( $s['api_key'], -4 ) ) : __( 'Paste your Click & Drop API key', 'parcelflare' ) ),
 				esc_html__( 'Remove saved key', 'parcelflare' ),
-				esc_html__( 'In Click & Drop go to Settings > Integrations > Add a new integration > Click & Drop API, then copy the "Click & Drop API authorisation key". Leave blank to keep the saved key.', 'parcelflare' )
+				esc_html__( 'In Click & Drop go to Settings > Integrations > Add a new integration > Click & Drop API, then copy the "Click & Drop API authorisation key". Leave blank to keep the saved key. Press Save and test to check the key in this box, including one you have just pasted.', 'parcelflare' ),
+				$this->save_actions_html()
 			)
 		);
 		$this->row(
@@ -422,7 +441,7 @@ class Parcelflare_Admin {
 					'raw'    => __( 'Key only (as in Royal Mail\'s help article)', 'parcelflare' ),
 					'bearer' => __( '"Bearer <key>" (as in the OpenAPI spec)', 'parcelflare' ),
 				),
-				__( '"Test connection" picks whichever works.', 'parcelflare' )
+				__( '"Save and test" picks whichever works.', 'parcelflare' )
 			)
 		);
 		$this->row(
@@ -445,14 +464,20 @@ class Parcelflare_Admin {
 		 * @param array $s Settings.
 		 */
 		do_action( 'parcelflare_settings_after_fields', $s );
-		submit_button();
+		echo $this->save_actions_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_submit_button() returns escaped markup.
 		echo '</form>';
+	}
 
-		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="parcelflare-test">';
-		wp_nonce_field( 'parcelflare_test_connection' );
-		echo '<input type="hidden" name="action" value="parcelflare_test_connection">';
-		submit_button( __( 'Test connection', 'parcelflare' ), 'secondary', 'submit', false );
-		echo '</form>';
+	/**
+	 * Save and Save and test, shown beside the API key and at the bottom of the form.
+	 *
+	 * @return string
+	 */
+	private function save_actions_html() {
+		return '<p class="parcelflare-save-actions">'
+			. get_submit_button( __( 'Save changes', 'parcelflare' ), 'primary', 'parcelflare_save', false )
+			. get_submit_button( __( 'Save and test', 'parcelflare' ), 'secondary', 'parcelflare_save_and_test', false )
+			. '</p>';
 	}
 
 	/**
@@ -532,9 +557,9 @@ class Parcelflare_Admin {
 	 * @return string HTML.
 	 */
 	private function service_codes_html() {
-		$codes = get_option( 'parcelflare_service_codes', array() );
+		$codes = get_option( self::SERVICE_CODES_OPTION, array() );
 		if ( ! is_array( $codes ) || ! $codes ) {
-			return '<p class="description">' . esc_html__( 'Run "Test connection" to list the service codes available on your Click & Drop account.', 'parcelflare' ) . '</p>';
+			return '<p class="description">' . esc_html__( 'Run "Save and test" to list the service codes available on your Click & Drop account.', 'parcelflare' ) . '</p>';
 		}
 		$items = array();
 		foreach ( $codes as $code => $label ) {
@@ -544,13 +569,47 @@ class Parcelflare_Admin {
 	}
 
 	/**
-	 * Test connection: tries the configured header style, then the other one.
+	 * Save the settings form. "Save and test" also checks the key just saved, including one
+	 * pasted into the form and not stored before this request. The key is never echoed.
 	 */
-	public function handle_test_connection() {
+	public function handle_save_settings() {
 		if ( ! current_user_can( self::CAP ) ) {
 			wp_die( esc_html__( 'You do not have permission to do that.', 'parcelflare' ), 403 );
 		}
-		check_admin_referer( 'parcelflare_test_connection' );
+		check_admin_referer( 'parcelflare_save_settings' );
+
+		$input = array();
+		if ( isset( $_POST[ Parcelflare_Settings::OPTION ] ) && is_array( $_POST[ Parcelflare_Settings::OPTION ] ) ) {
+			$input = wp_unslash( $_POST[ Parcelflare_Settings::OPTION ] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Parcelflare_Settings::sanitize() sanitizes every field.
+		}
+		$previous = (string) Parcelflare_Settings::get( 'api_key' );
+		$clean    = Parcelflare_Settings::sanitize( $input, true );
+		update_option( Parcelflare_Settings::OPTION, $clean, false );
+		Parcelflare_Settings::flush();
+		if ( (string) $clean['api_key'] !== $previous ) {
+			delete_option( self::SERVICE_CODES_OPTION );
+			delete_option( 'parcelflare_auth_failed' );
+		}
+
+		if ( isset( $_POST['parcelflare_save_and_test'] ) ) {
+			$this->run_connection_test();
+		} else {
+			$this->flash( 'success', __( 'Settings saved.', 'parcelflare' ) );
+		}
+
+		wp_safe_redirect( admin_url( 'admin.php?page=' . self::SLUG ) );
+		exit;
+	}
+
+	/**
+	 * Test the saved API key. Tries the configured header style, then the other one.
+	 * Messages and the log never include the key.
+	 */
+	private function run_connection_test() {
+		if ( ! Parcelflare_Settings::has_api_key() ) {
+			$this->flash( 'error', __( 'No Click & Drop API key has been saved yet.', 'parcelflare' ) );
+			return;
+		}
 		$current = (string) Parcelflare_Settings::get( 'auth_scheme' );
 		$schemes = array_unique( array( $current, 'raw' === $current ? 'bearer' : 'raw' ) );
 		$result  = null;
@@ -562,20 +621,133 @@ class Parcelflare_Admin {
 				}
 				delete_option( 'parcelflare_auth_failed' );
 				$codes = ( new Parcelflare_Api_Client( null, null, $scheme ) )->get_service_codes( (string) WC()->countries->get_base_postcode() );
-				update_option( 'parcelflare_service_codes', $codes, false );
+				update_option( self::SERVICE_CODES_OPTION, $codes, false );
 				Parcelflare_Logger::log( 'success', 'connection_ok', __( 'Connection test succeeded.', 'parcelflare' ), 0, array( 'service_codes' => count( $codes ) ) );
 				$this->flash( 'success', __( 'Connected to Click & Drop. Your API key works.', 'parcelflare' ) );
-				break;
+				return;
 			}
 			if ( 'auth' !== $result->error ) {
 				break; // Network/server problem: trying another header style will not help.
 			}
 		}
 		if ( $result && ! $result->ok() ) {
-			Parcelflare_Logger::log( 'error', 'connection_failed', $result->message );
+			if ( 'auth' === $result->error ) {
+				delete_option( self::SERVICE_CODES_OPTION );
+			}
+			Parcelflare_Logger::log( 'error', 'connection_failed', self::message_without_key( $result->message ) );
 			/* translators: %s: error message. */
-			$this->flash( 'error', sprintf( __( 'Connection failed: %s', 'parcelflare' ), $result->message ) );
+			$this->flash( 'error', sprintf( __( 'Connection failed: %s', 'parcelflare' ), self::message_without_key( $result->message ) ) );
 		}
+	}
+
+	/**
+	 * Remove the saved API key from a message before it is shown or logged.
+	 *
+	 * @param string $message Message.
+	 * @return string
+	 */
+	private static function message_without_key( $message ) {
+		$key = (string) Parcelflare_Settings::get( 'api_key' );
+		if ( strlen( $key ) >= 6 ) {
+			$message = str_replace( $key, '***', (string) $message );
+		}
+		return (string) $message;
+	}
+
+	/**
+	 * Setup steps, from state the plugin already stores.
+	 *
+	 * @return array<int,array{id:string,label:string,done:bool}>
+	 */
+	public static function setup_checklist_steps() {
+		$key_saved = Parcelflare_Settings::has_api_key();
+		return array(
+			array(
+				'id'    => 'api_key',
+				'label' => __( 'API key saved', 'parcelflare' ),
+				'done'  => $key_saved,
+			),
+			array(
+				'id'    => 'connection',
+				'label' => __( 'Connection tested OK', 'parcelflare' ),
+				'done'  => self::connection_tested_ok(),
+			),
+			array(
+				'id'    => 'first_order',
+				'label' => __( 'First order sent', 'parcelflare' ),
+				'done'  => (int) get_option( Parcelflare_Reviews::SYNCED_OPTION, 0 ) > 0,
+			),
+		);
+	}
+
+	/**
+	 * Whether a successful connection test is on record and the key is not currently rejected.
+	 *
+	 * @return bool
+	 */
+	public static function connection_tested_ok() {
+		if ( ! Parcelflare_Settings::has_api_key() || get_option( 'parcelflare_auth_failed' ) ) {
+			return false;
+		}
+		$codes = get_option( self::SERVICE_CODES_OPTION, false );
+		return false !== $codes && is_array( $codes );
+	}
+
+	/**
+	 * Whether every setup step is done.
+	 *
+	 * @return bool
+	 */
+	public static function setup_checklist_complete() {
+		foreach ( self::setup_checklist_steps() as $step ) {
+			if ( empty( $step['done'] ) ) {
+				return false;
+			}
+		}
+		return true;
+	}
+
+	/**
+	 * Checklist for a new install. Hidden once every step is done, or after this user dismisses it.
+	 */
+	private function render_setup_checklist() {
+		if ( ! current_user_can( self::CAP ) || self::setup_checklist_complete() ) {
+			return;
+		}
+		if ( get_user_meta( get_current_user_id(), self::CHECKLIST_DISMISS_META, true ) ) {
+			return;
+		}
+		$dismiss = wp_nonce_url( admin_url( 'admin-post.php?action=parcelflare_dismiss_setup_checklist' ), 'parcelflare_dismiss_setup_checklist' );
+		echo '<div class="parcelflare-checklist">';
+		echo '<h2>' . esc_html__( 'Setup checklist', 'parcelflare' ) . '</h2>';
+		echo '<p>' . esc_html__( 'Three steps to the first order in Click & Drop.', 'parcelflare' ) . '</p>';
+		echo '<ul>';
+		foreach ( self::setup_checklist_steps() as $step ) {
+			printf(
+				'<li class="%1$s"><span aria-hidden="true">%2$s</span> %3$s</li>',
+				esc_attr( $step['done'] ? 'is-done' : 'is-todo' ),
+				esc_html( $step['done'] ? '✓' : '○' ),
+				esc_html( $step['label'] )
+			);
+		}
+		echo '</ul>';
+		printf(
+			'<p><a href="%s">%s</a></p>',
+			esc_url( $dismiss ),
+			esc_html__( 'Dismiss', 'parcelflare' )
+		);
+		echo '</div>';
+	}
+
+	/**
+	 * Permanently hide the setup checklist for this user.
+	 */
+	public static function handle_dismiss_setup_checklist() {
+		if ( ! current_user_can( self::CAP ) ) {
+			wp_die( esc_html__( 'You do not have permission to do that.', 'parcelflare' ), 403 );
+		}
+		check_admin_referer( 'parcelflare_dismiss_setup_checklist' );
+		update_user_meta( get_current_user_id(), self::CHECKLIST_DISMISS_META, 1 );
 		wp_safe_redirect( admin_url( 'admin.php?page=' . self::SLUG ) );
 		exit;
 	}

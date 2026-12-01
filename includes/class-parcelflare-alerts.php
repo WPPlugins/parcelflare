@@ -196,7 +196,7 @@ class Parcelflare_Alerts {
 				'<div class="notice notice-info"><p>%s <a href="%s">%s</a> | <a href="%s">%s</a></p></div>',
 				esc_html__( 'Parcelflare needs your Click & Drop API key before it can send orders.', 'parcelflare' ),
 				esc_url( admin_url( 'admin.php?page=parcelflare' ) ),
-				esc_html__( 'Add your key', 'parcelflare' ),
+				esc_html__( 'Open settings', 'parcelflare' ),
 				esc_url( self::dismiss_url() ),
 				esc_html__( 'Dismiss', 'parcelflare' )
 			);

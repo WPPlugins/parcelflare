@@ -5,11 +5,11 @@ Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 0.1.5
+Stable tag: 0.1.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Sync WooCommerce orders to Royal Mail Click & Drop automatically. Print shipping labels without copying addresses by hand.
+Push WooCommerce orders to Royal Mail Click & Drop reliably, with customs data, plus optional Pro tracking write-back.
 
 == Description ==
 
@@ -37,18 +37,18 @@ All of the above is free, with no limits; you only need your own Click & Drop AP
 
 **Parcelflare Pro**
 
-Parcelflare Pro is a separate, paid add-on from the same author. It is not needed for any of the features above. Pro writes Royal Mail tracking numbers back onto your WooCommerce orders, and can send the customer a tracking-link note. It can also optionally mark the order Completed, and optionally warn you about a likely size or weight surcharge before the order is sent. Details and current prices: https://parcelflare.pages.dev
+Parcelflare Pro is a separate, paid add-on from the same author. It is not needed for any of the features above. Pro writes tracking back to the order and the customer, can optionally mark the order Completed, and can warn about a likely surcharge (£4.99/month or £49/year, plus VAT). Details: https://parcelflare.pages.dev
 
 Royal Mail and Click & Drop are trademarks of Royal Mail Group Ltd. Parcelflare is an independent product and is not affiliated with, endorsed by or sponsored by Royal Mail Group Ltd.
 
 == External services ==
 
-This plugin connects to the Royal Mail Click & Drop API (https://api.parcel.royalmail.com/api/v1) to create orders in your Click & Drop account and to check your API key (when you press "Test connection", and every 6 hours while the health check is on).
+This plugin connects to the Royal Mail Click & Drop API (https://api.parcel.royalmail.com/api/v1) to create orders in your Click & Drop account and to check your API key (when you press "Save and test", and every 6 hours while the health check is on).
 
 * What is sent: the order number, date, customer name, shipping (and billing) address, email address and phone number if present, order items (name, SKU, quantity, value, weight, customs data) and order totals.
 * When: whenever an order reaches one of the trigger statuses you configure, or when you send it manually.
 * The health check uses your API key to confirm it still works, and sends any recent order that should have been sent but was missed (the same order data as above). It can be turned off on the settings page.
-* Data is only sent once you have entered your own Click & Drop API key and enabled sync.
+* Data is only sent once you have saved your own Click & Drop API key. Automatic sending is on unless you turn it off.
 
 Royal Mail Click & Drop terms: https://www.royalmail.com/terms-and-conditions
 Royal Mail privacy notice: https://www.royalmail.com/privacy-notice
@@ -58,13 +58,22 @@ Royal Mail privacy notice: https://www.royalmail.com/privacy-notice
 1. Install and activate WooCommerce.
 2. Install and activate this plugin.
 3. In Click & Drop, go to Settings > Integrations, add a "Click & Drop API" integration and copy the API key.
-4. In WordPress go to WooCommerce > Parcelflare, paste the key, press "Test connection", then tick "Enable sync".
+4. In WordPress go to WooCommerce > Parcelflare, paste the key and press "Save and test".
+5. Orders are sent when they reach Processing (or the statuses you choose). Print the labels in Click & Drop.
 
 == Frequently Asked Questions ==
 
 = Do I need a Click & Drop account? =
 
 Yes. Click & Drop is free to use with a Royal Mail business account; you pay Royal Mail for postage as usual. Parcelflare uses the Click & Drop API key from Settings > Integrations inside Click & Drop.
+
+= Is a standard Click & Drop account enough? =
+
+Yes. A standard Click & Drop account is enough. Parcelflare does not print labels via the API. It sends the order to Click & Drop, and you print the label there.
+
+= Can I add more than one Click & Drop API integration? =
+
+Royal Mail allows one Click & Drop API integration per account.
 
 = Is this the same as Royal Mail's built-in WooCommerce sales channel? =
 
@@ -104,14 +113,14 @@ Yes. It is tested with WooCommerce High-Performance Order Storage and with class
 
 == Screenshots ==
 
-1. Settings: connection status, API key, which order statuses are sent to Click & Drop, and parcel weights.
-2. Alerts, log retention and the Reliability section, with retry attempts and the 6-hourly health check.
-3. Sync log with filters, search, one-click retry and CSV export.
-4. The sync log exported as a CSV file.
-5. Orders list with the Click & Drop sync status column.
-6. Order screen with the Click & Drop box, showing an order that was sent after an automatic retry.
+1. Settings with the setup checklist, the API key field, and Save changes next to Save and test.
+2. Orders list: an order sent to Click & Drop, with its Click & Drop status.
+3. Product data Shipping tab: HS tariff code, country of origin and Manufacturer ID.
 
 == Upgrade Notice ==
+
+= 0.1.6 =
+Paste your Click & Drop API key and press Save and test. A setup checklist stays on the settings page until the first order is sent.
 
 = 0.1.5 =
 Product field for the manufacturer ID Royal Mail requires on EU business-to-consumer customs declarations from 1 November 2026.
@@ -126,6 +135,12 @@ If a retry cannot tell whether an order is already in Click & Drop, it is held f
 Clearer WordPress.org listing for Royal Mail Click & Drop search, plus a gentle review reminder after real use. No changes to sync behaviour.
 
 == Changelog ==
+
+= 0.1.6 =
+* Save and test checks the Click & Drop API key you paste, and saves your settings, so a new key can be tested without a separate save first.
+* Setup checklist on the settings page: API key saved, connection tested OK, first order sent. It hides when all three are done, and can be dismissed.
+* The setup reminder links to the settings page. Automatic sending is on by default.
+* The “Last order sent” summary no longer treats a connection test as a sent order.
 
 = 0.1.5 =
 * Added: Manufacturer ID field for Royal Mail EU B2C customs.
